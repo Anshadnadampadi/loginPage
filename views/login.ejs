@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoNow | Login</title>
+    <link rel="stylesheet" href="/main.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        /* This ensures the icon stays inside the box and is clickable */
+        .password-field-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-field-wrapper input {
+            width: 100%;
+            padding-right: 40px; /* Space so text doesn't hide behind the eye */
+        }
+
+        #togglePassword {
+            position: absolute;
+            right: 12px;
+            cursor: pointer;
+            color: #666;
+            z-index: 10; /* Keeps the icon 'on top' of the input */
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <div class="login-card">
+        <header class="auth-header">
+            <div class="logo">GoNow<span>.</span></div>
+            <h1>Welcome Back</h1>
+            <p>Please enter your details to access your account.</p>
+        </header>
+        
+        <form class="auth-form" action="/login" method="post">
+            <div class="input-block">
+                <label for="email">Email Address</label>
+                <input name="email" type="email" id="email" placeholder="name@company.com" required>
+            </div>
+            
+            <div class="input-block">
+                <label for="password">Password</label>
+                <div class="password-field-wrapper">
+                    <input name="password" type="password" id="password" placeholder="••••••••" required>
+                    <i class="fa-solid fa-eye" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <a href="#" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <% if(error1){ %>
+                <span style="color: red;"><%= error1 %></span>
+            <% } %>
+            <button type="submit" class="primary-btn">Sign In</button>
+        </form>
+
+        <footer class="auth-footer">
+            <p>Don't have an account? <a href="#">Create an account</a></p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const togglePassword = document.querySelector('#togglePassword');
+            const passwordInput = document.querySelector('#password');
+
+            togglePassword.addEventListener('click', function () {
+                // Toggle the type attribute
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Toggle the eye / eye-slash icon
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+    </script>
+</body>
+</html>
